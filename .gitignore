@@ -1,0 +1,28 @@
+# Local API keys & environment files (never commit)
+.env
+.env.*
+!.env.example
+AgroCycleAI/backend/.env
+AgroCycleAI/backend/.env.*
+!AgroCycleAI/backend/.env.example
+
+# Frontend local runtime config (contains local/prod URLs & optional API key)
+js/config.js
+
+# Python virtual environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*.swo
+*.log

@@ -1,0 +1,10 @@
+# AgroCycle AI — backend dependencies
+# Install with: pip install -r requirements.txt
+fastapi
+uvicorn[standard]
+python-multipart
+pandas
+numpy
+scikit-learn
+joblib
+pydantic

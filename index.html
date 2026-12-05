@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StrawBridge AI — AI-Powered Crop Residue Intelligence</title>
+  <meta name="description" content="StrawBridge AI turns post-harvest crop residue into measurable, sellable value — satellite identification, smart valuation, and net-profit buyer matching for Indian farms." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Leaflet 1.9.4 — used only by Module 5 (logistics map). The intro
+       keeps using MapLibre; Leaflet is isolated to the buyers page. -->
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="intro-playing">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ============ PART 1 · INTRO OVERLAY (unchanged) ============ -->
+  <div class="intro-overlay" id="intro-overlay">
+    <div class="map-wrapper" id="map-wrapper"><div id="intro-map"></div></div>
+    <div class="speed-streak" id="speed-streak"></div>
+    <div class="vignette" id="vignette"></div>
+    <div class="init-text" id="init-text">INITIALISING SATELLITE LINK</div>
+    <button class="skip-btn" id="skipBtn" type="button" aria-label="Skip intro">SKIP INTRO</button>
+    <div class="hud">
+      <div class="hud-stage" id="hud-stage">EARTH</div>
+      <div class="hud-desc" id="hud-desc">PLANETARY VIEW</div>
+      <div class="hud-readout"><span id="hud-value">42,960</span><span id="hud-unit">KM VIEW</span></div>
+    </div>
+    <div class="imagery-credit">SATELLITE IMAGERY · ESRI</div>
+    <div class="brand-reveal" id="brand-reveal">
+      <div class="reticle tl"></div><div class="reticle tr"></div>
+      <div class="reticle bl"></div><div class="reticle br"></div>
+      <h1 class="brand-title">STRAWBRIDGE AI</h1>
+      <div class="brand-line"></div>
+      <p class="brand-tagline">TURN HARVEST RESIDUE INTO EXTRA INCOME</p>
+      <p class="brand-coords">17.3850° N 78.4867° E · HYDERABAD, TELANGANA, INDIA</p>
+    </div>
+  </div>
+
+  <!-- ============ NAVBAR (links now use hash routing) ============ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#/" class="nav-logo" data-route-link="/">
+        <i data-lucide="wheat"></i><span>STRAWBRIDGE AI</span>
+      </a>
+      <span class="nav-reg-badge" id="navRegBadge" style="display:none;" aria-label="Registered farmer"></span>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#/dashboard" data-route-link="/dashboard">Dashboard</a></li>
+        <li><a href="#/analyze" data-route-link="/analyze">Analyze Residue</a></li>
+        <li><a href="#/buyers" data-route-link="/buyers">Buyers</a></li>
+        <li><a href="#/profile" data-route-link="/profile">Profile</a></li>
+        <li class="nav-more">
+          <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-label="More pages">More <i data-lucide="chevron-down"></i></button>
+          <div class="nav-more-menu" id="navMoreMenu" role="menu">
+            <a href="#/result" data-route-link="/result" role="menuitem">Result</a>
+            <a href="#/requirements" data-route-link="/requirements" role="menuitem">Requirements</a>
+            <a href="#/report" data-route-link="/report" role="menuitem">Report</a>
+            <a href="#/quote" data-route-link="/quote" role="menuitem" data-i18n="nav.quote">Quote Slip</a>
+            <a href="#/agrosaathi" data-route-link="/agrosaathi" role="menuitem">AgroSaathi</a>
+            <a href="#/history" data-route-link="/history" role="menuitem">History</a>
+          </div>
+        </li>
+        <li class="nav-farm-slot" id="navFarmSlot" style="display:none;"></li>
+        <li><button class="btn-primary nav-cta" type="button" data-route-link="/analyze">Start Analysis</button></li>
+        <li class="nav-auth-slot" id="navAuthSlot"></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- ============ HOME PAGE (wraps the existing landing sections) ============ -->
+    <section class="page" id="page-home" data-route="/">
+      <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <div class="hero-text">
+          <div class="hero-badge"><i data-lucide="satellite-dish"></i><span>SATELLITE-VERIFIED · HYDERABAD</span></div>
+          <h1 class="hero-title hero-rise">Turn Crop Residue<span class="accent">Into Value</span></h1>
+          <p class="hero-sub hero-rise delay-1">Photo crop check • Clear value estimate • Nearby buyer comparison</p>
+          <div class="hero-cta hero-rise delay-2">
+            <button class="btn-primary" type="button" data-route-link="/analyze">Start Residue Analysis<i data-lucide="arrow-right"></i></button>
+            <button class="btn-secondary" type="button" data-scroll="how">See how it works</button>
+          </div>
+          <div class="hero-coords hero-rise delay-3">17.3850° N · 78.4867° E</div>
+          </div>
+          <div class="hero-visual hero-rise delay-3">
+            <div class="hero-portrait">
+              <img src="assets/hero-farmer.png" alt="Farmer portrait" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section" id="how">
+        <div class="section-header">
+          <span class="section-eyebrow">PROCESS</span>
+          <h2>Sell your crop residue in three simple steps</h2>
+          <p>StrawBridge AI helps you estimate what your leftover straw or stalks are worth and compare nearby buyers, without guesswork.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-number">01</div>
+            <div class="step-icon"><i data-lucide="scan-line"></i></div>
+            <h3>Identify residue</h3>
+            <p>Take or upload a photo of your field residue. The app identifies the crop type — paddy, wheat, maize, or sugarcane — and lets you confirm or adjust it.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-number">02</div>
+            <div class="step-icon"><i data-lucide="calculator"></i></div>
+            <h3>Estimate your value</h3>
+            <p>Enter your acreage or tonnes and moisture level to see a clear rupee estimate based on sample market rates.</p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-number">03</div>
+            <div class="step-icon"><i data-lucide="handshake"></i></div>
+            <h3>Compare nearby buyers</h3>
+            <p>See nearby bio-CNG plants, pellet mills, and paper mills ranked by what you actually take home after transport costs.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-section" id="features">
+        <div class="section-header">
+          <span class="section-eyebrow">CAPABILITIES</span>
+          <h2>Designed around how farmers actually sell</h2>
+          <p>Simple tools in English, Telugu, and Hindi to plan your residue sale from field to quote slip.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card reveal"><i data-lucide="satellite"></i><h3>Field map &amp; location</h3><p>Mark your field location on the map to estimate transport distances to nearby buyers.</p></div>
+          <div class="feature-card reveal"><i data-lucide="brain-circuit"></i><h3>Photo residue check</h3><p>Upload a field photo to quickly identify rice straw, wheat straw, corn residue, or sugarcane trash, with manual confirmation.</p></div>
+          <div class="feature-card reveal"><i data-lucide="indian-rupee"></i><h3>Clear price breakdown</h3><p>See gross value, transport cost, and collection charges side by side using sample market rates.</p></div>
+          <div class="feature-card reveal"><i data-lucide="truck"></i><h3>Net take-home ranking</h3><p>Buyers are sorted by your estimated net proceeds after transport, so a closer buyer often pays better.</p></div>
+          <div class="feature-card reveal"><i data-lucide="leaf"></i><h3>Better than burning</h3><p>Turn leftover straw and stalks into extra income instead of burning them in the field.</p></div>
+          <div class="feature-card reveal"><i data-lucide="bar-chart-3"></i><h3>Quote slip &amp; records</h3><p>Download a one-page Farmer Quote Slip PDF or share an editable estimate directly on WhatsApp.</p></div>
+        </div>
+      </section>
+
+      <!-- STATS ROW — NOTE: numbers below are SAMPLE / DEMO DATA, not real production figures. -->
+      <section class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-card reveal"><div class="stat-value" data-count="14280">0</div><div class="stat-label">Acres mapped</div></div>
+          <div class="stat-card reveal"><div class="stat-value" data-count="2340">0</div><div class="stat-label">Tonnes matched</div></div>
+          <div class="stat-card reveal"><div class="stat-value" data-count="184">0</div><div class="stat-label">Active buyers</div></div>
+          <div class="stat-card reveal"><div class="stat-value" data-count="92">0</div><div class="stat-label">% burn-risk reduced</div></div>
+        </div>
+      </section>
+
+      <!-- FIELD & MACHINERY GALLERY -->
+      <section class="gallery-section" aria-label="Field and machinery gallery">
+        <div class="gallery-header">
+          <span class="section-eyebrow">IN THE FIELD</span>
+          <h3>Harvest &amp; Residue Operations</h3>
+        </div>
+        <div class="gallery-marquee">
+          <div class="gallery-track">
+            <div class="gallery-group">
+              <div class="gallery-item"><img src="assets/gallery/field-1.png" alt="In-Situ Crop Residue Management" loading="lazy" /></div>
+              <div class="gallery-item"><img src="assets/gallery/field-2.jpg" alt="Sugarcane harvesting and residue collection" loading="lazy" /></div>
+              <div class="gallery-item"><img src="assets/gallery/field-3.jpg" alt="Tractor baling crop straw in the field" loading="lazy" /></div>
+              <div class="gallery-item"><img src="assets/gallery/field-4.jpg" alt="Combine harvester in paddy field" loading="lazy" /></div>
+            </div>
+            <div class="gallery-group" aria-hidden="true">
+              <div class="gallery-item"><img src="assets/gallery/field-1.png" alt="" loading="lazy" /></div>
+              <div class="gallery-item"><img src="assets/gallery/field-2.jpg" alt="" loading="lazy" /></div>
+              <div class="gallery-item"><img src="assets/gallery/field-3.jpg" alt="" loading="lazy" /></div>
+              <div class="gallery-item"><img src="assets/gallery/field-4.jpg" alt="" loading="lazy" /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ DASHBOARD PAGE ============ -->
+    <section class="page" id="page-dashboard" data-route="/dashboard" hidden>
+      <div class="page-container">
+        <div id="dashboardContent"></div>
+      </div>
+    </section>
+
+    <!-- ============ ANALYZE PAGE (Module 7: AI Residue Identification) ============ -->
+    <section class="page" id="page-analyze" data-route="/analyze" hidden>
+      <div class="page-container">
+        <div class="page-header">
+          <span class="badge"><i data-lucide="scan-search"></i> MODULE 7 · AI IDENTIFICATION</span>
+          <h1>Identify Your Crop Residue</h1>
+          <p>Upload a photo of your crop residue and the AI model identifies the type. You confirm or correct the result, then add quantity and moisture to continue.</p>
+        </div>
+
+        <!-- Progress stepper -->
+        <div class="stepper" id="stepper">
+          <div class="step" data-step="1"><div class="step-circle">01</div><div class="step-label">Upload</div></div>
+          <div class="step-connector"></div>
+          <div class="step" data-step="2"><div class="step-circle">02</div><div class="step-label">Identify</div></div>
+          <div class="step-connector"></div>
+          <div class="step" data-step="3"><div class="step-circle">03</div><div class="step-label">Details</div></div>
+          <div class="step-connector"></div>
+          <div class="step" data-step="4"><div class="step-circle">04</div><div class="step-label">Valuation</div></div>
+        </div>
+
+        <!-- Upload + AI Identification (two cards on desktop, stacked on mobile) -->
+        <div class="analyze-grid">
+          <div class="card upload-card">
+            <h2>Upload Residue Photo</h2>
+            <p class="card-desc">Upload a clear JPG, PNG, or WEBP photo (max 5 MB) of your crop residue.</p>
+            <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="visually-hidden" aria-hidden="true" />
+            <div id="uploadContent"></div>
+            <div class="alert" id="uploadAlert" role="alert" hidden></div>
+          </div>
+
+          <div class="card ai-card">
+            <h2>AI Identification</h2>
+            <p class="card-desc">The AI model identifies the residue type from your photo. You confirm or correct the result before continuing.</p>
+            <div id="aiContent"></div>
+          </div>
+        </div>
+
+        <!-- Residue Details card (locked until confirmed) -->
+        <div class="card details-card" id="detailsCard">
+          <h2>Residue Details</h2>
+          <p class="card-desc">Provide quantity and moisture content for accurate valuation.</p>
+          <div class="details-locked-hint" id="detailsHint">
+            <i data-lucide="lock"></i><span>Confirm the residue type to continue</span>
+          </div>
+          <div class="details-form" id="detailsForm">
+            <div class="form-field">
+              <label for="quantity">Quantity</label>
+              <div class="input-with-unit">
+                <input type="number" id="quantity" inputmode="decimal" min="0" step="any" placeholder="0.0" aria-describedby="quantityError quantityHelper" disabled />
+                <span class="unit">tonnes</span>
+              </div>
+              <p class="helper" id="quantityHelper">Approximate total residue available</p>
+              <p class="error" id="quantityError" role="alert" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="moisture">Moisture</label>
+              <div class="input-with-unit">
+                <input type="number" id="moisture" inputmode="decimal" min="0" max="100" step="any" placeholder="0.0" aria-describedby="moistureError moistureHelper" disabled />
+                <span class="unit">%</span>
+              </div>
+              <p class="helper" id="moistureHelper">Enter the approximate moisture content of the residue.</p>
+              <p class="error" id="moistureError" role="alert" hidden></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continue button -->
+        <div class="continue-section">
+          <button class="btn-primary btn-large" id="continueBtn" type="button" disabled>Calculate Residue Value<i data-lucide="arrow-right"></i></button>
+          <p class="continue-hint" id="continueHint" aria-live="polite"></p>
+        </div>
+
+        <!-- About this AI (collapsible) — shows real model details only when
+             the /api/residue/model-info endpoint returned them. Never
+             fabricates accuracy numbers. -->
+        <div class="card about-ai-card">
+          <button class="collapsible-toggle about-ai-toggle" id="aboutAiBtn" aria-expanded="false" aria-controls="aboutAiPanel" type="button">
+            <span class="about-ai-toggle-label"><i data-lucide="info"></i> About this AI</span>
+            <i data-lucide="chevron-down" class="chev"></i>
+          </button>
+          <div class="collapsible-panel" id="aboutAiPanel" role="region">
+            <div id="aboutAiBody"><p class="about-ai-loading">Loading model details\u2026</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VALUATION PAGE (Module 3: Smart Residue Valuation) ============ -->
+    <section class="page" id="page-valuation" data-route="/valuation" hidden>
+      <div class="page-container">
+        <div class="valuation-content" id="valuationContent"></div>
+      </div>
+    </section>
+
+    <!-- ============ BUYERS PAGE (placeholder — Module 4) ============ -->
+    <section class="page" id="page-buyers" data-route="/buyers" hidden>
+      <div class="page-container">
+        <div id="buyersContent"></div>
+      </div>
+    </section>
+
+    <!-- ============ MODULE 8: AGROSAATHI AI ============ -->
+    <section class="page" id="page-agrosaathi" data-route="/agrosaathi" hidden>
+      <div class="page-container">
+        <div class="page-header">
+          <span class="badge"><i data-lucide="sprout"></i> AGROSAATHI AI</span>
+          <h1>Your Agricultural Residue Guide</h1>
+          <p>Ask about storing residue, how your value is calculated, or why a buyer is recommended.</p>
+        </div>
+
+        <!-- Status strip: filled by JS based on GET /api/chat/status (or offline). -->
+        <div class="as-status-strip" id="asStatusStrip" aria-live="polite">
+          <span class="as-status-pill as-status-checking"><i data-lucide="loader"></i> Checking AgroSaathi service\u2026</span>
+        </div>
+
+        <!-- Voice + language controls (Day 9). -->
+        <div class="as-controls" id="asControls">
+          <label class="as-lang-wrap" for="asLang">
+            <i data-lucide="languages"></i>
+            <select id="asLang" class="as-lang-select" aria-label="Answer language">
+              <option value="en" selected>English (en-IN)</option>
+              <option value="hi">हिन्दी Hindi (hi-IN) Beta</option>
+              <option value="te">తెలుగు Telugu (te-IN) Beta</option>
+            </select>
+          </label>
+          <label class="as-toggle"><input type="checkbox" id="asAutoSpeak" checked> <span>Read answers aloud</span></label>
+          <label class="as-toggle"><input type="checkbox" id="asAutoSendVoice" checked> <span>Send after speaking</span></label>
+        </div>
+        <p class="as-lang-note" id="asLangNote" aria-live="polite"></p>
+
+        <div class="as-layout">
+          <!-- Chat panel -->
+          <div class="as-chat-card">
+            <div class="as-messages" id="asMessages" role="log" aria-live="polite" aria-label="AgroSaathi conversation"></div>
+
+            <div class="as-input-block">
+              <label class="visually-hidden" for="asInput">Ask AgroSaathi a question</label>
+              <div class="as-input-row">
+                <textarea id="asInput" class="as-input" rows="2" maxlength="500"
+                  placeholder="Ask about storing paddy straw, how your value is calculated, or why a buyer is recommended\u2026"></textarea>
+                <button class="as-mic-btn" id="asMicBtn" type="button" aria-pressed="false" aria-label="Speak your question" disabled title="Speak your question">
+                  <i data-lucide="mic"></i>
+                </button>
+              </div>
+              <div class="as-voice-status" id="asVoiceStatus" aria-live="polite"></div>
+              <div class="as-input-meta">
+                <span class="as-counter" id="asCounter" aria-live="off">0 / 500</span>
+                <div class="as-input-actions">
+                  <button class="btn-primary" id="asSendBtn" type="button" disabled>
+                    <i data-lucide="send"></i> Ask AgroSaathi
+                  </button>
+                </div>
+              </div>
+              <p class="as-disclaimer">
+                <i data-lucide="info"></i>
+                AgroSaathi gives general guidance and explains your results. It does not provide live prices or guaranteed profits.
+              </p>
+              <p class="as-privacy-note">
+                Voice recognition is handled by your browser\u2019s speech service. In some browsers (e.g. Chrome) audio may be sent to the browser vendor\u2019s server. No audio is stored or sent by AgroCycle AI.
+              </p>
+            </div>
+          </div>
+
+          <!-- Suggested questions panel -->
+          <aside class="as-suggestions" aria-label="Suggested questions">
+            <h2 class="as-suggestions-title"><i data-lucide="message-circle-question"></i> Suggested questions</h2>
+            <div class="as-chip-list" id="asChips"></div>
+            <button class="btn-link as-clear-btn" id="asClearBtn" type="button">
+              <i data-lucide="trash-2"></i> Clear chat
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DAY 9: HISTORY (#/history) ============ -->
+    <section class="page" id="page-history" data-route="/history" hidden>
+      <div class="page-container">
+        <div id="historyContent"></div>
+      </div>
+    </section>
+
+    <!-- ============ DAY 9: RESULT / YOUR RESIDUE PLAN (#/result) ============ -->
+    <section class="page" id="page-result" data-route="/result" hidden>
+      <div class="page-container">
+        <div id="resultContent"></div>
+      </div>
+    </section>
+
+    <!-- ============ DAY 14: MACHINERY & LOGISTICS (#/logistics) ============ -->
+    <section class="page" id="page-logistics" data-route="/logistics" hidden>
+      <div class="page-container">
+        <div id="logisticsContent"></div>
+      </div>
+    </section>
+
+    <!-- ============ FARMER QUOTE SLIP (#/quote) ============ -->
+    <section class="page" id="page-quote" data-route="/quote" hidden>
+      <div class="page-container">
+        <div id="quoteContent"></div>
+      </div>
+    </section>
+
+    <!-- Day 11: Farmer Profile + Farms -->
+    <section class="page" id="page-profile" data-route="/profile" hidden>
+      <div class="page-container">
+        <div id="profileContent"></div>
+      </div>
+    </section>
+
+    <!-- Day 11: Buyer Requirements Board -->
+    <section class="page" id="page-requirements" data-route="/requirements" hidden>
+      <div class="page-container">
+        <div id="requirementsContent"></div>
+      </div>
+    </section>
+
+    <!-- Day 11: Analysis Report -->
+    <section class="page" id="page-report" data-route="/report" hidden>
+      <div class="page-container">
+        <div id="reportContent"></div>
+      </div>
+    </section>
+
+    <!-- Day 13: Login page -->
+    <section class="page" id="page-login" data-route="/login" hidden>
+      <div class="page-container auth-page-container">
+        <div id="loginContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER (unchanged) ============ -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand"><i data-lucide="wheat"></i><span>STRAWBRIDGE AI</span></div>
+      <p>Helping farmers turn leftover crop residue into extra income — for cleaner fields and healthier soil.</p>
+      <div class="footer-meta">
+        <span>Hyderabad · Telangana · India</span>
+        <span>17.3850° N 78.4867° E</span>
+      </div>
+      <p class="footer-disclaimer"><i data-lucide="info"></i> Prototype disclaimer: AI predictions, prices, buyer offers and logistics values are indicative/demo estimates unless explicitly connected to verified current market or buyer data. StrawBridge AI helps farmers compare available options using estimated economic and logistics information; the final selling decision remains with the farmer. Transactions shown in this app are simulated.</p>
+      <div class="footer-bottom">© 2026 StrawBridge AI · Built for demo purposes · Satellite imagery © Esri, Maxar, Earthstar Geographics</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Centralized i18n (en-IN / te-IN / hi-IN). Dictionaries load first,
+       then the engine (window.AgroI18n) which app.js and the feature
+       modules use at runtime. -->
+  <script src="js/i18n/en-IN.js"></script>
+  <script src="js/i18n/te-IN.js"></script>
+  <script src="js/i18n/hi-IN.js"></script>
+  <script src="js/i18n.js"></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+
+
+  <!-- ============ DAY 14: feature modules (machinery, carbon, smart pricing, sample+i18n+voice) ============ -->
+  <script src="js/features.js"></script>
+
+  <!-- ============ Farmer Quote Slip (view + PDF + WhatsApp sharing) ============ -->
+  <script src="js/quote.js"></script>
+
+  <!-- ============ Golden wheat pointer trail (canvas, reduced-motion aware) ============ -->
+  <script src="js/wheat-trail.js"></script>
+
+  <!-- ============ TTS service (Mithi Tiny or browser fallback) ============ -->
+  <script src="js/tts.js"></script>
+
+</body>
+</html>

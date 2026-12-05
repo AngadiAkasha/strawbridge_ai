@@ -1,0 +1,20 @@
+{
+  "price_ladder": {
+    "file": "price_ladder.csv",
+    "target_price_column": null,
+    "target_unit_note": "state the unit here, e.g. INR per tonne",
+    "residue_type_column": null,
+    "moisture_column": null,
+    "categorical_feature_columns": [],
+    "numeric_feature_columns": [],
+    "residue_name_aliases": { "Rice Straw": [], "Wheat Straw": [], "Maize Stover": [], "Cotton Stalk": [], "Sugarcane Bagasse": [] }
+  },
+  "mandi": {
+    "file": "mandi_prices.csv",
+    "commodity_column": "Commodity",
+    "date_column": "Arrival_Date",
+    "modal_price_column": "Modal_x0020_Price",
+    "state_column": "State",
+    "commodity_filter_regex": "Paddy|Rice"
+  }
+}
