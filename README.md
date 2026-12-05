@@ -30,7 +30,7 @@ Farmers often lack transparent buyer price comparisons after harvest and end up 
 
 <br>
 
-![Straw Bridge AI Hero Screenshot](hero-home.png)
+![Straw Bridge AI Hero Screenshot](hero-tree.png)
 *Placeholder: Replace with a screenshot or GIF of the landing page (`docs/images/hero-home.png`).*
 
 </div>
