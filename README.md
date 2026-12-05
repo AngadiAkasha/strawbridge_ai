@@ -1,10 +1,10 @@
 <div align="center">
 
-# 🌾 AgroCycle AI (StrawBridge AI)
+# 🌾 Straw Bridge AI
 
 **Turn post-harvest crop residue into a clear, sellable plan — in English, Telugu, and Hindi.**
 
-Farmers often lack transparent buyer price comparisons after harvest and end up burning residue or accepting unclear middleman quotes. AgroCycle AI (StrawBridge AI) pairs AI crop-residue photo checks with transport-aware net-proceeds buyer matching, a one-page Farmer Quote Slip (PDF + WhatsApp), and two multilingual Gemini assistants.
+Farmers often lack transparent buyer price comparisons after harvest and end up burning residue or accepting unclear middleman quotes. Straw Bridge AI pairs AI crop-residue photo checks with transport-aware net-proceeds buyer matching, a one-page Farmer Quote Slip (PDF + WhatsApp), and two multilingual Gemini assistants.
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-14532D?style=for-the-badge" alt="MIT License"></a>
@@ -30,7 +30,7 @@ Farmers often lack transparent buyer price comparisons after harvest and end up 
 
 <br>
 
-![AgroCycle AI Hero Screenshot](docs/images/hero-home.png)
+![Straw Bridge AI Hero Screenshot](docs/images/hero-home.png)
 *Placeholder: Replace with a screenshot or GIF of the landing page (`docs/images/hero-home.png`).*
 
 </div>
@@ -355,6 +355,6 @@ Licensed under the **MIT License** — see [LICENSE](LICENSE) for details (`Copy
 
 ⭐ **If you find this project helpful, please consider starring the repo!** ⭐
 
-[⬆️ Back to Top](#-agrocycle-ai-strawbridge-ai)
+[⬆️ Back to Top](#-straw-bridge-ai)
 
 </div>
