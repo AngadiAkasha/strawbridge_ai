@@ -160,9 +160,11 @@
        because the first call may lazily load the model. Module 6/Valuation
        can reuse this same constant when it is wired to a backend. */
     const _extCfg = (typeof window !== 'undefined' && window.APP_CONFIG) ? window.APP_CONFIG : {};
+    const _isRenderHost = (typeof location !== 'undefined' && /\.onrender\.com$/i.test(location.hostname));
+    const _rawBase = (_extCfg.baseUrl || (_isRenderHost ? "https://straw-bridge.onrender.com" : "")).trim().replace(/\/+$/, '');
     const API_CONFIG = {
-      baseUrl: _extCfg.baseUrl || "",                 // e.g. "http://localhost:8000"; "" = demo mode
-      timeoutMs: _extCfg.timeoutMs || 8000,
+      baseUrl: _rawBase,                              // e.g. "http://localhost:8000"; "" = demo mode
+      timeoutMs: _isRenderHost ? Math.max(_extCfg.timeoutMs || 0, 45000) : (_extCfg.timeoutMs || 8000),
       apiKey: _extCfg.apiKey || ""                   // <-- set in js/config.js (sent as Bearer); empty = no auth
     };
     const IDENTIFY_TIMEOUT_MS = 20000;   // first call may load the model
