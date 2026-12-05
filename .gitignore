@@ -18,3 +18,5 @@ js/config.js
 
 # Temporary files
 *.log
+
+.env
