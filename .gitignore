@@ -1,18 +1,20 @@
-# Environment secrets
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Secret environment files
 .env
 .env.*
 !.env.example
 **/.env
 **/.env.*
+!**/.env.example
 
-# Frontend local configuration
+# Local frontend configuration
 js/config.js
 
-# Python
-__pycache__/
-*.pyc
-.venv/
-venv/
-
-# Local data and temporary files
+# Temporary files
 *.log
